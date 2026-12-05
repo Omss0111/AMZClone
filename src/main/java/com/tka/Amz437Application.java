@@ -12,5 +12,4 @@ public class Amz437Application {
 
 		System.err.println("Application Started.....");
 	}
-
 }
