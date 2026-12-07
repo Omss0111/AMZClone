@@ -1,16 +1,19 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 
 	<%@ taglib prefix="c" uri="jakarta.tags.core" %>
-		<link rel="icon" type="image/png" href="${pageContext.request.contextPath}/images/logo.png">
+
 		<!DOCTYPE html>
-		<html>
+		<html lang="en">
 
 		<head>
 
 			<meta charset="UTF-8">
+
 			<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-			<title>Home | AMZ Kart</title>
+			<title>AMZ Kart - Home</title>
+
+			<link rel="icon" type="image/png" href="${pageContext.request.contextPath}/images/logo.png">
 
 			<link rel="stylesheet" href="${pageContext.request.contextPath}/css/style.css">
 
@@ -18,15 +21,22 @@
 
 		<body>
 
-			<nav class="navbar">
+			<!-- ================= NAVBAR ================= -->
 
-				<a href="${pageContext.request.contextPath}/" class="logo">
+			<header class="navbar">
 
-					<img src="${pageContext.request.contextPath}/images/logo.png" alt="AMZ Kart Logo" class="logo-img">
+				<!-- Logo -->
+
+				<a href="${pageContext.request.contextPath}/home" class="logo">
+
+					<img src="${pageContext.request.contextPath}/images/logo.png" alt="AMZKart" class="logo-img">
 
 				</a>
 
-				<form class="search-bar" action="${pageContext.request.contextPath}/products" method="get">
+
+				<!-- Search Bar -->
+
+				<form action="${pageContext.request.contextPath}/products" method="get" class="search-bar">
 
 					<input type="text" name="keyword" placeholder="Search AMZ Kart">
 
@@ -34,19 +44,11 @@
 
 				</form>
 
-				<div class="nav-links">
-					<a href="${pageContext.request.contextPath}/home" class="logo">
 
-						<img src="${pageContext.request.contextPath}/images/logo.png" alt="AMZ Kart Logo"
-							class="logo-img">
-						<a href="${pageContext.request.contextPath}/cart">
-							Cart
-						</a>
+				<!-- Navigation Links -->
 
-						<a href="${pageContext.request.contextPath}/orders">
-							My Orders
-						</a>
-					</a>
+				<nav class="nav-links">
+
 					<a href="${pageContext.request.contextPath}/home">
 						Home
 					</a>
@@ -55,27 +57,64 @@
 						Products
 					</a>
 
-					<a href="${pageContext.request.contextPath}/profile">
-						Profile
+					<a href="${pageContext.request.contextPath}/cart">
+						Cart
 					</a>
+
+					<a href="${pageContext.request.contextPath}/orders">
+						My Orders
+					</a>
+
+					<a href="${pageContext.request.contextPath}/profile">
+						My Profile
+					</a>
+
+
+					<!-- Administrator / Seller Navigation -->
+
+					<c:choose>
+
+						<c:when test="${isAdmin}">
+
+							<a href="${pageContext.request.contextPath}/admin/products">
+								Manage Products
+							</a>
+
+							<a href="${pageContext.request.contextPath}/admin/orders">
+								Manage Orders
+							</a>
+
+						</c:when>
+
+						<c:otherwise>
+
+							<a href="${pageContext.request.contextPath}/seller/products">
+								Sell Products
+							</a>
+
+						</c:otherwise>
+
+					</c:choose>
+
+
+					<!-- Logout -->
 
 					<form action="${pageContext.request.contextPath}/logout" method="post">
 
-						<button class="btn" type="submit">
+						<button type="submit" class="btn btn-orange">
 							Logout
 						</button>
 
 					</form>
 
-				</div>
+				</nav>
 
-			</nav>
+			</header>
 
-			<div class="sub-navbar">
 
-				<a href="${pageContext.request.contextPath}/products">
-					All Products
-				</a>
+			<!-- ================= SECOND NAVBAR ================= -->
+
+			<nav class="sub-navbar">
 
 				<a href="${pageContext.request.contextPath}/products?category=Electronics">
 					Electronics
@@ -86,90 +125,239 @@
 				</a>
 
 				<a href="${pageContext.request.contextPath}/products?category=Home">
-					Home & Kitchen
+					Home &amp; Kitchen
 				</a>
 
 				<a href="${pageContext.request.contextPath}/products?category=Accessories">
 					Accessories
 				</a>
 
-			</div>
+			</nav>
+
+
+			<!-- ================= MAIN CONTAINER ================= -->
 
 			<main class="container">
+
+
+				<!-- Success Message -->
 
 				<c:if test="${not empty msg}">
 
 					<div class="success-message">
+
 						<c:out value="${msg}" />
+
 					</div>
 
 				</c:if>
+
+
+				<!-- Additional Success Message -->
+
+				<c:if test="${not empty success}">
+
+					<div class="success-message">
+
+						<c:out value="${success}" />
+
+					</div>
+
+				</c:if>
+
+
+				<!-- Error Message -->
+
+				<c:if test="${not empty error}">
+
+					<div class="error-message">
+
+						<c:out value="${error}" />
+
+					</div>
+
+				</c:if>
+
+
+				<!-- ================= WELCOME BANNER ================= -->
 
 				<section class="welcome-banner">
 
 					<h1>
 						Welcome,
-						<c:out value="${sessionScope.loggedUser.username}" />!
+						<c:out value="${sessionScope.loggedUser.name}" />!
 					</h1>
 
 					<p>
-						Explore our latest products and exciting deals.
-						Find everything you need in one place.
+						Discover amazing products, exciting offers
+						and everything you need in one place.
 					</p>
 
-					<a href="${pageContext.request.contextPath}/products" class="btn">
-						Start Shopping
-					</a>
+					<div class="hero-buttons">
+
+						<a href="${pageContext.request.contextPath}/products" class="btn">
+
+							Shop Now
+
+						</a>
+
+						<a href="${pageContext.request.contextPath}/orders" class="btn-secondary">
+
+							My Orders
+
+						</a>
+
+						<a href="${pageContext.request.contextPath}/profile" class="btn-secondary">
+
+							My Profile
+
+						</a>
+
+					</div>
 
 				</section>
 
-				<h2 class="section-title">Explore Our Categories</h2>
+
+				<!-- ================= SHOP BY CATEGORY ================= -->
+
+				<h2 class="section-title">
+
+					Shop by Category
+
+				</h2>
 
 				<div class="category-grid">
 
+
+					<!-- Electronics -->
+
 					<div class="category-card">
-						<div class="category-icon">💻</div>
+
+						<div class="category-icon">📱</div>
+
 						<h3>Electronics</h3>
-						<p>Laptops, smartphones and gadgets</p>
+
+						<p>Mobiles, laptops and gadgets</p>
+
 						<a href="${pageContext.request.contextPath}/products?category=Electronics">
-							View Products
+							Explore Products
 						</a>
+
 					</div>
 
+
+					<!-- Fashion -->
+
 					<div class="category-card">
-						<div class="category-icon">👟</div>
+
+						<div class="category-icon">👕</div>
+
 						<h3>Fashion</h3>
-						<p>Clothing, shoes and more</p>
+
+						<p>Trendy clothes and footwear</p>
+
 						<a href="${pageContext.request.contextPath}/products?category=Fashion">
-							View Products
+							Explore Products
 						</a>
+
 					</div>
 
-					<div class="category-card">
-						<div class="category-icon">🎧</div>
-						<h3>Accessories</h3>
-						<p>Discover useful accessories</p>
-						<a href="${pageContext.request.contextPath}/products?category=Accessories">
-							View Products
-						</a>
-					</div>
+
+					<!-- Home and Kitchen -->
 
 					<div class="category-card">
+
 						<div class="category-icon">🏠</div>
-						<h3>Home & Kitchen</h3>
-						<p>Upgrade your home</p>
+
+						<h3>Home &amp; Kitchen</h3>
+
+						<p>Everything for your home</p>
+
 						<a href="${pageContext.request.contextPath}/products?category=Home">
-							View Products
+							Explore Products
 						</a>
+
+					</div>
+
+
+					<!-- Accessories -->
+
+					<div class="category-card">
+
+						<div class="category-icon">🎧</div>
+
+						<h3>Accessories</h3>
+
+						<p>Headphones and accessories</p>
+
+						<a href="${pageContext.request.contextPath}/products?category=Accessories">
+							Explore Products
+						</a>
+
 					</div>
 
 				</div>
 
 			</main>
 
+
+			<!-- ================= FEATURES ================= -->
+
+			<section class="features">
+
+				<div class="feature">
+
+					<div class="feature-icon">🚚</div>
+
+					<h3>Fast Delivery</h3>
+
+					<p>Convenient doorstep delivery</p>
+
+				</div>
+
+				<div class="feature">
+
+					<div class="feature-icon">🔒</div>
+
+					<h3>Secure Shopping</h3>
+
+					<p>Shop with confidence</p>
+
+				</div>
+
+				<div class="feature">
+
+					<div class="feature-icon">📦</div>
+
+					<h3>Wide Selection</h3>
+
+					<p>Explore different categories</p>
+
+				</div>
+
+				<div class="feature">
+
+					<div class="feature-icon">💬</div>
+
+					<h3>Customer Support</h3>
+
+					<p>Here to help you</p>
+
+				</div>
+
+			</section>
+
+
+			<!-- ================= FOOTER ================= -->
+
 			<footer class="footer">
+
 				<h2>AMZ Kart</h2>
+
+				<p>Your Online Shopping Destination</p>
+
 				<p>&copy; 2026 AMZ Kart. All Rights Reserved.</p>
+
 			</footer>
 
 		</body>
